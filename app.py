@@ -1,6 +1,32 @@
 import streamlit as st
 import pandas as pd
 from datetime import datetime
+import sqlite3
+import os
+
+def init_db():
+    conn = sqlite3.connect("adr_reports.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            patient_name TEXT,
+            age INTEGER,
+            gender TEXT,
+            drug_name TEXT,
+            dosage TEXT,
+            reaction TEXT,
+            severity TEXT,
+            reporter_name TEXT,
+            reporter_email TEXT
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+init_db()
 
 st.set_page_config(
     page_title="Drug Safety ADR Reporting",
