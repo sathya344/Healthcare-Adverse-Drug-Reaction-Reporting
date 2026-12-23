@@ -93,3 +93,12 @@ if st.button("Submit Report"):
 
     st.write("All Submitted Reports")
     st.dataframe(df)
+
+csv = df.to_csv(index=False).encode("utf-8")
+
+st.download_button(
+    label="Download ADR Reports",
+    data=csv,
+    file_name="ADR_Reports.csv",
+    mime="text/csv"
+)
