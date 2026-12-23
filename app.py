@@ -65,5 +65,5 @@ if st.button("Submit Report"):
 
         st.success("Report submitted successfully!")
 
-        st.write("### Submitted Report")
-        st.dataframe(df.tail(1))
+    st.write("All Submitted Reports")
+    st.dataframe(df)
