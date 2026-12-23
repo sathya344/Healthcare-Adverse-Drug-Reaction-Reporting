@@ -1,28 +1,69 @@
-import streamlit as st
+mport streamlit as st
 import pandas as pd
+from datetime import datetime
 
 st.set_page_config(
-    page_title="Drug Safety Reporting System",
-    page_icon="💊"
+    page_title="Drug Safety ADR Reporting",
+    page_icon="💊",
+    layout="centered"
 )
 
-st.title("💊 Drug Safety & Adverse Reaction Reporting System")
-
-st.write("Welcome to our Healthcare AI/ML Project!")
+st.title("💊 Drug Safety – ADR Reporting System")
+st.write("Adverse Drug Reaction Reporting Form")
 
 st.subheader("Patient Information")
 
 patient_name = st.text_input("Patient Name")
-age = st.number_input("Patient Age", min_value=1, max_value=120)
-gender = st.selectbox("Gender", ["Female", "Male", "Other"])
+age = st.number_input("Patient Age", min_value=1, max_value=120, step=1)
+gender = st.selectbox("Gender", ["Select", "Male", "Female", "Other"])
 
-st.subheader("Medicine Information")
+st.subheader("Drug Information")
 
-medicine = st.text_input("Medicine Name")
-reaction = st.text_area("Adverse Drug Reaction")
+drug_name = st.text_input("Drug Name")
+dosage = st.text_input("Drug Dosage")
+
+reaction = st.text_area("Describe the Adverse Reaction")
+
+severity = st.selectbox(
+    "Reaction Severity",
+    ["Select", "Mild", "Moderate", "Severe"]
+)
+
+st.subheader("Reporter Information")
+
+reporter_name = st.text_input("Reporter Name")
+reporter_email = st.text_input("Reporter Email")
 
 if st.button("Submit Report"):
-    if patient_name and medicine and reaction:
-        st.success("Report submitted successfully!")
+
+    if not patient_name or not drug_name or not reaction:
+        st.warning("Please fill in all required fields.")
+
     else:
-        st.warning("Please fill all required fields.")
+        report = {
+            "Patient Name": patient_name,
+            "Age": age,
+            "Gender": gender,
+            "Drug Name": drug_name,
+            "Dosage": dosage,
+            "Reaction": reaction,
+            "Severity": severity,
+            "Reporter": reporter_name,
+            "Email": reporter_email,
+            "Date": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        }
+
+        df = pd.DataFrame([report])
+
+        try:
+            old_data = pd.read_csv("adr_reports.csv")
+            df = pd.concat([old_data, df], ignore_index=True)
+        except FileNotFoundError:
+            pass
+
+        df.to_csv("adr_reports.csv", index=False)
+
+        st.success("Report submitted successfully!")
+
+        st.write("### Submitted Report")
+        st.dataframe(df.tail(1))
