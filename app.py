@@ -87,20 +87,20 @@ if st.button("Submit Report"):
         except FileNotFoundError:
             pass
 
-        df.to_csv("adr_reports.csv", index=False)
+       df.to_csv("adr_reports.csv", index=False)
 
-        st.success("Report submitted successfully!")
+       st.success("Report submitted successfully!")
 
-    st.write("All Submitted Reports")
-    st.dataframe(df)
+       st.write("All Submitted Reports")
+       st.dataframe(df)
 
-csv = df.to_csv(index=False).encode("utf-8")
+       csv = df.to_csv(index=False).encode("utf-8")
 
-st.download_button(
-    label="Download ADR Reports",
-    data=csv,
-    file_name="ADR_Reports.csv",
-    mime="text/csv"
-)
+       st.download_button(
+           label="Download ADR Reports",
+           data=csv,
+           file_name="ADR_Reports.csv",
+           mime="text/csv"
+       )
 
 
