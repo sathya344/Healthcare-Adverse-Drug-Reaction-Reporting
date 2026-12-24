@@ -91,10 +91,11 @@ if st.button("Submit Report"):
 
         st.success("Report submitted successfully!")
 
-    st.write("All Submitted Reports")
+    st.write("All Submitted Report
+    s")
     st.dataframe(df)
 
-csv = history.to_csv(index=False).encode("utf-8")
+csv = df.to_csv(index=False).encode("utf-8")
 
 st.download_button(
     label="Download ADR Reports",
