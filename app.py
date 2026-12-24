@@ -81,7 +81,7 @@ if st.button("Submit Report"):
 
         df = pd.DataFrame([report])
 
-       try:
+       try:       
             old_data = pd.read_csv("adr_reports.csv")
             df = pd.concat([old_data, df], ignore_index=True)
        
