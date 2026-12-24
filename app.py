@@ -84,7 +84,8 @@ if st.button("Submit Report"):
        try:
             old_data = pd.read_csv("adr_reports.csv")
             df = pd.concat([old_data, df], ignore_index=True)
-        except FileNotFoundError:
+       
+       except FileNotFoundError:
             pass
 
         df.to_csv("adr_reports.csv", index=False)
