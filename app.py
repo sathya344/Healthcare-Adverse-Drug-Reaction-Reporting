@@ -91,8 +91,7 @@ if st.button("Submit Report"):
 
         st.success("Report submitted successfully!")
 
-    st.write("All Submitted Report
-    s")
+    st.write("All Submitted Reports")
     st.dataframe(df)
 
 csv = df.to_csv(index=False).encode("utf-8")
