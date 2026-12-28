@@ -107,7 +107,7 @@ if st.button("Submit Report"):
         st.metric("Total Reports", len(df))
 
         st.subheader("Medicine-wise ADR Reports")
-        medicine_counts = df["Medicine Name"].value_counts()
+        medicine_counts = df["Drug Name"].value_counts()
         st.bar_chart(medicine_counts)
 
         st.subheader("Reaction-wise ADR Reports")
