@@ -123,4 +123,5 @@ if st.button("Submit Report"):
 
         st.bar_chart(severity_counts)
         
-
+        st.subheader("Severity Summary")
+        st.write(severity_counts)
