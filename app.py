@@ -125,3 +125,16 @@ if st.button("Submit Report"):
         
         st.subheader("Severity Summary")
         st.write(severity_counts)
+
+        st.subheader("ADR Risk Analysis Dashboard")
+
+        total_reports = len(df)
+
+        mild_cases = (df["Severity"] == "Mild").sum()
+        moderate_cases = (df["Severity"] == "Moderate").sum()
+        severe_cases = (df["Severity"] == "Severe").sum()
+
+        st.metric("Total ADR Reports", total_reports)
+        st.metric("Mild Cases", mild_cases)
+        st.metric("Moderate Cases", moderate_cases)
+        st.metric("Severe Cases", severe_cases)
