@@ -116,6 +116,11 @@ if st.button("Submit Report"):
         st.subheader("Reaction-wise ADR Reports")
         reaction_counts = df["Reaction"].value_counts()
         st.bar_chart(reaction_counts)
+        
+        st.subheader("ADR Severity Analysis")
 
+        severity_counts = df["Severity"].value_counts()
+
+        st.bar_chart(severity_counts)
         
 
