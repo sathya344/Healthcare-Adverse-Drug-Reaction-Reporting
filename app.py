@@ -133,6 +133,13 @@ if st.button("Submit Report"):
         mild_cases = (df["Severity"] == "Mild").sum()
         moderate_cases = (df["Severity"] == "Moderate").sum()
         severe_cases = (df["Severity"] == "Severe").sum()
+       
+        if total_reports > 0:
+            high_risk_percentage = (severe_cases / total_reports) * 100
+        else:
+            high_risk_percentage = 0
+
+        st.metric("High-Risk ADR Percentage", f"{high_risk_percentage:.2f}%")
 
         st.metric("Total ADR Reports", total_reports)
         st.metric("Mild Cases", mild_cases)
