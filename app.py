@@ -103,6 +103,7 @@ if st.button("Submit Report"):
            mime="text/csv"
        )
         st.title("ADR Analytics Dashboard")
+
         st.subheader("Total ADR Reports")
         st.metric("Total Reports", len(df))
 
@@ -113,7 +114,6 @@ if st.button("Submit Report"):
         st.subheader("Reaction-wise ADR Reports")
         reaction_counts = df["Adverse Reaction"].value_counts()
         st.bar_chart(reaction_counts)
-
 
         
 
