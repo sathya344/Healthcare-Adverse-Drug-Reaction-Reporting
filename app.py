@@ -189,8 +189,6 @@ if st.button("Submit Report"):
 
         st.metric("High Risk ADR Percentage", f"{high_risk_percentage:.2f}%")
 
-        Add ML Risk Prediction
-
         st.subheader("🤖 AI-Based ADR Risk Prediction")
 
         st.write("Predict the risk level of an Adverse Drug Reaction based on severity.")
