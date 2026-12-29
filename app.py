@@ -188,3 +188,22 @@ if st.button("Submit Report"):
         st.metric("High Risk Cases", high_risk_cases)
 
         st.metric("High Risk ADR Percentage", f"{high_risk_percentage:.2f}%")
+
+        Add ML Risk Prediction
+
+        st.subheader("🤖 AI-Based ADR Risk Prediction")
+
+        st.write("Predict the risk level of an Adverse Drug Reaction based on severity.")
+
+        risk_level = st.selectbox(
+            "Select ADR Severity",
+            ["Mild", "Moderate", "Severe"]
+        
+        )
+
+        if risk_level == "Mild":
+            st.success("Predicted Risk: Low")
+        elif risk_level == "Moderate":
+            st.warning("Predicted Risk: Medium")
+        else:
+        st.error("Predicted Risk: High")
