@@ -230,3 +230,29 @@ if st.button("Submit Report"):
 
        st.subheader("ML Model Training")
        st.success("Machine Learning Model Trained Successfully!")
+
+       st.subheader("🔍 ML-Based Patient Risk Prediction")
+
+       patient_age = st.number_input("Enter Patient Age", min_value=1, max_value=120, value=30)
+
+       patient_severity = st.selectbox(
+            "Select Patient Severity for ML",
+            ["Mild", "Moderate", "Severe"]
+       )
+
+       severity_value = {
+            "Mild": 1,
+            "Moderate": 2,
+            "Severe": 3
+       }
+
+       if st.button("Predict Patient Risk"):
+             prediction = model.predict([[patient_age, severity_value[patient_severity]]])
+
+             risk_labels = {
+                0: "Low Risk",
+                1: "Moderate Risk",
+                2: "High Risk"
+       }
+
+       st.success(f"ML Predicted Risk: {risk_labels[prediction[0]]}")
