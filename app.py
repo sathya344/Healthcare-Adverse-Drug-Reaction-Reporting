@@ -221,3 +221,12 @@ if st.button("Submit Report"):
 
         st.subheader("Machine Learning Training Data")
         st.dataframe(ml_df)
+
+        X = ml_df[["Age", "Severity"]]
+        y = ml_df["Risk"]
+
+        model = RandomForestClassifier(n_estimators=100, random_state=42)
+        model.fit(X, y)
+
+       st.subheader("ML Model Training")
+       st.success("Machine Learning Model Trained Successfully!")
