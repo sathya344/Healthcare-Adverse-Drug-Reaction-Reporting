@@ -151,3 +151,17 @@ if st.button("Submit Report"):
         st.metric("Mild Cases", mild_cases)
         st.metric("Moderate Cases", moderate_cases)
         st.metric("Severe Cases", severe_cases)
+
+        # ADR Risk Classification
+
+        st.subheader("ADR Risk Classification")
+
+        risk_df = df.copy()
+
+        risk_df["Risk Classification"] = risk_df["Severity"].map({
+            "Mild": "Low Risk",
+            "Moderate": "Moderate Risk",
+            "Severe": "High Risk"
+        })
+
+        st.dataframe(risk_df)
