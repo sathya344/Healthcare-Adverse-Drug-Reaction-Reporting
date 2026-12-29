@@ -228,10 +228,10 @@ if st.button("Submit Report"):
         model = RandomForestClassifier(n_estimators=100, random_state=42)
         model.fit(X, y)
 
-       st.subheader("ML Model Training")
-       st.success("Machine Learning Model Trained Successfully!")
+        st.subheader("ML Model Training")
+        st.success("Machine Learning Model Trained Successfully!")
 
-       st.subheader("🔍 ML-Based Patient Risk Prediction")
+        st.subheader("🔍 ML-Based Patient Risk Prediction")
 
        patient_age = st.number_input("Enter Patient Age", min_value=1, max_value=120, value=30)
 
