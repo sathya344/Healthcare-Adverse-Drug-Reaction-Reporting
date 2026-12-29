@@ -204,4 +204,4 @@ if st.button("Submit Report"):
         elif risk_level == "Moderate":
             st.warning("Predicted Risk: Medium")
         else:
-        st.error("Predicted Risk: High")
+            st.error("Predicted Risk: High")
