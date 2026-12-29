@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
 from datetime import datetime
 import sqlite3
 import os
@@ -205,3 +206,18 @@ if st.button("Submit Report"):
             st.warning("Predicted Risk: Medium")
         else:
             st.error("Predicted Risk: High")
+
+        # Machine Learning Training Data
+
+        import pandas as pd
+
+        ml_data = {
+            "Age": [25, 35, 45, 60, 50, 30, 65, 40, 55],
+            "Severity": [1, 2, 3, 3, 2, 1, 3, 2, 3],
+            "Risk": [0, 1, 2, 2, 1, 0, 2, 1, 2]
+        }
+
+        ml_df = pd.DataFrame(ml_data)
+
+        st.subheader("Machine Learning Training Data")
+        st.dataframe(ml_df)
