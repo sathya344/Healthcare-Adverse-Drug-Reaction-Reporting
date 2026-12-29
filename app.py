@@ -165,3 +165,9 @@ if st.button("Submit Report"):
         })
 
         st.dataframe(risk_df)
+
+        st.subheader("ADR Risk Summary")
+
+        risk_counts = risk_df["Risk Classification"].value_counts()
+
+        st.bar_chart(risk_counts)
