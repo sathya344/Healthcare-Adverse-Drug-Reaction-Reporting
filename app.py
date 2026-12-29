@@ -171,3 +171,20 @@ if st.button("Submit Report"):
         risk_counts = risk_df["Risk Classification"].value_counts()
 
         st.bar_chart(risk_counts)
+
+        st.subheader("ADR Risk Percentage Analysis")
+
+        total_risk_reports = len(risk_df)
+
+        high_risk_cases = (risk_df["Risk Classification"] == "High Risk").sum()
+
+        if total_risk_reports > 0:
+            high_risk_percentage = (high_risk_cases / total_risk_reports) * 100
+        else:
+            high_risk_percentage = 0
+
+        st.metric("Total ADR Reports", total_risk_reports)
+
+        st.metric("High Risk Cases", high_risk_cases)
+
+        st.metric("High Risk ADR Percentage", f"{high_risk_percentage:.2f}%")
