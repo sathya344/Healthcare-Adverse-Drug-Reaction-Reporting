@@ -233,12 +233,17 @@ if st.button("Submit Report"):
 
         st.subheader("🔍 ML-Based Patient Risk Prediction")
 
-       patient_age = st.number_input("Enter Patient Age", min_value=1, max_value=120, value=30)
+        patient_age = st.number_input(
+            "Enter Patient Age",
+            min_value=1,
+            max_value=120,
+            value=30
+        )
 
-       patient_severity = st.selectbox(
+        patient_severity = st.selectbox(
             "Select Patient Severity for ML",
             ["Mild", "Moderate", "Severe"]
-       )
+        )
 
        severity_value = {
             "Mild": 1,
