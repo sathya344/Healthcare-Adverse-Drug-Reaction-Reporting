@@ -245,7 +245,7 @@ if st.button("Submit Report"):
             ["Mild", "Moderate", "Severe"]
         )
 
-       severity_value = {
+        severity_value = {
             "Mild": 1,
             "Moderate": 2,
             "Severe": 3
