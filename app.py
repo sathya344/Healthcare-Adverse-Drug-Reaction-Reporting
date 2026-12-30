@@ -251,7 +251,7 @@ if st.button("Submit Report"):
             "Severe": 3
        }
 
-       if st.button("Predict Patient Risk"):
+        if st.button("Predict Patient Risk"):
              prediction = model.predict([[patient_age, severity_value[patient_severity]]])
 
              risk_labels = {
@@ -260,4 +260,4 @@ if st.button("Submit Report"):
                 2: "High Risk"
        }
 
-       st.success(f"ML Predicted Risk: {risk_labels[prediction[0]]}")
+        st.success(f"ML Predicted Risk: {risk_labels[prediction[0]]}")
