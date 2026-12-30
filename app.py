@@ -252,12 +252,17 @@ if st.button("Submit Report"):
        }
 
         if st.button("Predict Patient Risk"):
-             prediction = model.predict([[patient_age, severity_value[patient_severity]]])
+            prediction = model.predict(
+                pd.DataFrame(
+                    [[patient_age, severity_value[patient_severity]]],
+                    columns=["Age", "Severity"]
+                )
+            )
 
-             risk_labels = {
+            risk_labels = {
                 0: "Low Risk",
                 1: "Moderate Risk",
                 2: "High Risk"
-       }
+            }
 
-        st.success(f"ML Predicted Risk: {risk_labels[prediction[0]]}")
+            st.success(f"ML Predicted Risk: {risk_labels[prediction[0]]}")
